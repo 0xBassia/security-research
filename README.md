@@ -2,12 +2,12 @@
 
 A running list of bugs I've found and reported. Each one was disclosed privately first, and only written up here once a fix shipped or the plugin was pulled from the directory.
 
-A lot of what's here is prototype pollution in small npm packages that turn user input into objects. The rest is a mix: three unauthenticated account takeovers, two unauthenticated uploads that reach code execution, a multisite privilege boundary that let a subsite admin run PHP across a whole network, an access-control bug in NocoDB, two SQL injections, one of them reachable by a contributor, and a handful of SSRFs. Twenty-one CVEs so far, plus five advisories that shipped without one.
+A lot of what's here is prototype pollution in small npm packages that turn user input into objects. The rest is a mix: three unauthenticated account takeovers, two unauthenticated uploads that reach code execution, a multisite privilege boundary that let a subsite admin run PHP across a whole network, an access-control bug in NocoDB, two SQL injections, one of them reachable by a contributor, and a handful of SSRFs. Twenty-two CVEs so far, plus five advisories that shipped without one.
 
 The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trusts the browser about the file type and keeps the filename you give it.
 
 [![Credited advisories](https://img.shields.io/badge/GitHub_Advisories-credit%3A0xBassia-2188FF?style=flat-square&logo=github)](https://github.com/advisories?query=credit%3A0xBassia)
-[![CVEs](https://img.shields.io/badge/CVEs-21-58a6ff?style=flat-square)](https://github.com/advisories?query=credit%3A0xBassia)
+[![CVEs](https://img.shields.io/badge/CVEs-22-58a6ff?style=flat-square)](https://github.com/advisories?query=credit%3A0xBassia)
 [![Advisories without a CVE](https://img.shields.io/badge/advisories_without_CVE-5-388bfd?style=flat-square)](#advisories-without-a-cve)
 
 ## The list
@@ -29,6 +29,7 @@ The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trust
 | CVE-2026-14566 | Advanced Customized Prompts (<= 1.0.1) | Unrated | Subscriber+ WooCommerce order metadata tampering | [WPScan](https://wpscan.com/vulnerability/01094477-a9ad-41d9-9acd-f6ed37e6e605) |
 | CVE-2026-14561 | Authora, Easy Login with Mobile Number (< 1.7.7) | Critical (9.8) | Unauthenticated account takeover via OTP disclosure | [WPScan](https://wpscan.com/vulnerability/4025601f-ed33-4772-b716-a9979830e10d) |
 | CVE-2026-17533 | All-in-One WP Migration and Backup (< 7.108) | High (7.2) | Subsite admin to network-wide PHP execution | [WPScan](https://wpscan.com/vulnerability/13b57cdc-d954-4db6-94c2-53ad04ab0d34) |
+| CVE-2026-111948 | Profile Builder (< 4.0.1) | High (7.1) | Reflected XSS against administrators via unescaped page URL | [WPScan](https://wpscan.com/vulnerability/c47a205d-3413-4835-a852-05ea8609802a) |
 | CVE-2026-91024 | Booking Manager (< 2.1.21) | Medium (6.8) | Author+ SQLi via imported iCalendar feed UID | [WPScan](https://wpscan.com/vulnerability/a5472152-0b96-4fc6-af90-2f1b01811237) |
 | CVE-2026-91074 | BSK PDF Manager (<= 3.8.1) | Medium (6.8) | Contributor+ SQLi via tags_specific shortcode attribute | [WPScan](https://wpscan.com/vulnerability/e33c7673-2e31-4f0f-9e29-c65a6b4944a5) |
 | CVE-2026-9815 | MagicForm (<= 0.1.3) | High | Unauthenticated file upload to RCE | [WPScan](https://wpscan.com/vulnerability/043f449f-fc65-4218-83d2-7742e62f2af3) |
@@ -164,6 +165,34 @@ So if you know someone's registered number you can request a code, read it strai
 The fix is the obvious one. Send the code to the phone and keep it out of the response body. Fixed in 1.7.7. CVSS 9.8, the highest I've had.
 
 [WPScan](https://wpscan.com/vulnerability/4025601f-ed33-4772-b716-a9979830e10d)
+
+</details>
+
+<details>
+<summary><b>CVE-2026-111948</b>: Profile Builder, < 4.0.1 (reflected XSS against administrators)</summary>
+
+<br>
+
+An admin screen echoed the current page URL into a JavaScript context without
+escaping it. Put a payload in the query string, get an administrator to open that
+URL, and it runs in their session. The screen in question is the unconfirmed
+emails list, which an admin visits as routine housekeeping.
+
+Reflected XSS scores lower than stored because it needs the victim to click
+something. What makes this one worth more than the score suggests is where it
+lands. Profile Builder is a user registration and role editor plugin. Script
+running with administrator privileges inside the thing that controls who may
+register and what role they get is not a defacement, it is a route to creating
+accounts and granting roles, which is precisely what the plugin exists to govern.
+
+The fix is one call. Escape the URL before it reaches a JavaScript context, and
+stop reflecting it there in the first place if nothing needs it.
+
+Worth noting that this is the first finding in a while where the vendor actually
+shipped a patch rather than the plugin being pulled from the directory. Fixed in
+4.0.1, still actively maintained, around 40,000 installs. CVSS 7.1.
+
+[WPScan](https://wpscan.com/vulnerability/c47a205d-3413-4835-a852-05ea8609802a)
 
 </details>
 
