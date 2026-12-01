@@ -39,6 +39,8 @@ The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trust
 | CVE-2026-12517 | Fediverse Embeds (< 1.5.8) | Medium (5.3) | Unauthenticated SSRF via site-info endpoint | [WPScan](https://wpscan.com/vulnerability/460a996f-e27d-47e8-9d68-9e6be93100c0) |
 | CVE-2026-9067 | Schema & Structured Data for WP & AMP (< 1.60) | Unrated | Unauthenticated media upload | [WPScan](https://wpscan.com/vulnerability/7fac98eb-f82c-4705-a956-aba650945826) |
 
+Scores are CVSS 3.1, except nocodb and zitadel, which are CVSS 4.0 because that is the only version those two advisories publish.
+
 ## Why so many of these are prototype pollution
 
 A surprising number of small libraries take a key path from the user, something like `user[name]` or `a.b.c`, and write it straight into an object without ever asking whether that path is trying to reach the prototype. If you can sneak `__proto__` into the path, you end up assigning to `Object.prototype`, and after that every plain object in the process quietly carries your value.
