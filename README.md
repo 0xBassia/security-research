@@ -2,18 +2,20 @@
 
 A running list of bugs I've found and reported. Each one was disclosed privately first, and only written up here once a fix shipped or the plugin was pulled from the directory.
 
-A lot of what's here is prototype pollution in small npm packages that turn user input into objects. The rest is a mix: three unauthenticated account takeovers, two unauthenticated uploads that reach code execution, a multisite privilege boundary that let a subsite admin run PHP across a whole network, an access-control bug in NocoDB, two SQL injections, one of them reachable by a contributor, and a handful of SSRFs. Twenty-two CVEs so far, plus five advisories that shipped without one.
+A lot of what's here is prototype pollution in small npm packages that turn user input into objects. The rest is a mix: three unauthenticated account takeovers, two unauthenticated uploads that reach code execution, a multisite privilege boundary that let a subsite admin run PHP across a whole network, an access-control bug in NocoDB, a cross-workspace IDOR in Plane that let one tenant pull files out of another, two SQL injections, one of them reachable by a contributor, and a handful of SSRFs. Twenty-four CVEs so far, plus four advisories that shipped without one.
 
 The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trusts the browser about the file type and keeps the filename you give it.
 
 [![Credited advisories](https://img.shields.io/badge/GitHub_Advisories-credit%3A0xBassia-2188FF?style=flat-square&logo=github)](https://github.com/advisories?query=credit%3A0xBassia)
-[![CVEs](https://img.shields.io/badge/CVEs-22-58a6ff?style=flat-square)](https://github.com/advisories?query=credit%3A0xBassia)
-[![Advisories without a CVE](https://img.shields.io/badge/advisories_without_CVE-5-388bfd?style=flat-square)](#advisories-without-a-cve)
+[![CVEs](https://img.shields.io/badge/CVEs-24-58a6ff?style=flat-square)](https://github.com/advisories?query=credit%3A0xBassia)
+[![Advisories without a CVE](https://img.shields.io/badge/advisories_without_CVE-4-388bfd?style=flat-square)](#advisories-without-a-cve)
 
 ## The list
 
 | CVE | Where | Severity | Bug | Advisory |
 |:----|:------|:---------|:----|:---------|
+| CVE-2026-104971 | makeplane/plane (<= 1.3.1) | High (8.5) | Cross-workspace asset IDOR plus missing authorization on asset endpoints | [GHSA](https://github.com/makeplane/plane/security/advisories/GHSA-p57q-8hh8-7fc7) |
+| CVE-2026-105682 | TryGhost/Ghost (< 6.27.0) | Low (2.7) | SSRF in the webhook trigger | [GHSA](https://github.com/advisories/GHSA-354h-gmhv-mr9c) |
 | CVE-2026-55671 | zitadel/zitadel (Go) | Low | SSRF and denylist bypass in outgoing HTTP components | [GHSA](https://github.com/advisories/GHSA-29jh-8cfq-rr8x) |
 | CVE-2026-47378 | nocodb | Medium | Hidden columns leak through public shared views | [GHSA](https://github.com/advisories/GHSA-4w6r-5c2j-qf5f) |
 | CVE-2026-46510 | form-data-objectizer | High (8.2) | Prototype pollution | [GHSA](https://github.com/advisories/GHSA-m2hg-wjq3-28wq) |
@@ -62,6 +64,23 @@ On its own this rarely does anything dramatic. It gets dangerous when something 
 The fix is boring and the same every time: reject `__proto__`, `constructor` and `prototype` while walking the path, or build the object with `Object.create(null)` so there's no prototype to poison.
 
 ## Notes on each one
+
+<details>
+<summary><b>CVE-2026-104971</b>: makeplane/plane, <= 1.3.1 (cross-workspace IDOR and missing authorization)</summary>
+
+<br>
+
+Plane enforces workspace and project membership with a decorator, `@allow_permission`. That is a clean pattern, and when a codebase picks one it becomes much easier to audit: instead of reading every endpoint's logic you read the list of endpoints and ask which ones are missing the decorator. Four were.
+
+The most interesting of them still had it. `DuplicateAssetEndpoint` checked membership in the workspace you are copying *into*, which is the obvious check and the wrong one on its own. The source asset was then fetched by ID with no workspace filter at all, while the equivalent read endpoint a hundred lines up scoped its query properly. So any member of any workspace could name an asset ID belonging to a different tenant and have the server copy that file into their own workspace, where they could then read it normally.
+
+The other three were plainer. Two asset endpoints, including a legacy v1 route, carried only `IsAuthenticated` and no membership check, which meant any account on the instance could read, overwrite or delete files in any workspace. A view endpoint was missing the decorator on `retrieve` while its sibling methods in the same class had it.
+
+What makes this worth writing up is the shape of the mistake rather than its severity. A decorator-based permission model gives you a single place to get authorization right, and then quietly turns every omission into a silent bypass, because an endpoint without the decorator still works perfectly. Scoping the query is the other half: the decorator answers "may this user act in this workspace" and nothing else answers "does this object belong to it". Fixed in 1.4.0. CVSS 8.5.
+
+[Advisory](https://github.com/makeplane/plane/security/advisories/GHSA-p57q-8hh8-7fc7)
+
+</details>
 
 <details>
 <summary><b>CVE-2026-14560</b>: Teddy Bear Customize Addon, <= 1.0.5 (unauthenticated upload to RCE)</summary>
@@ -227,6 +246,21 @@ Scored Low because these features expect particular response shapes, which limit
 </details>
 
 <details>
+<summary><b>CVE-2026-105682</b>: TryGhost/Ghost, < 6.27.0 (SSRF in the webhook trigger)</summary>
+
+<br>
+
+Ghost's webhooks let a staff user register a URL that the server calls on certain events. The destination wasn't validated, so a staff user could point one at an internal address and use the Ghost server to probe things it shouldn't reach.
+
+Low impact, since you need staff access first and you don't get much back. But it's structurally the same bug as the zitadel one above: a feature whose entire job is *fetch a URL the user gave us*, shipped without a check on where that URL points. That pattern is everywhere once you start looking for it.
+
+This one sat in the no-CVE section of this page for a while. The advisory went public in August, the CVE came later, which is a useful reminder that the two are separate events and the absence of an ID doesn't mean the finding never landed. Fixed in 6.27.0. CVSS 2.7.
+
+[Advisory](https://github.com/advisories/GHSA-354h-gmhv-mr9c)
+
+</details>
+
+<details>
 <summary><b>CVE-2026-46510</b>: form-data-objectizer (prototype pollution)</summary>
 
 <br>
@@ -381,7 +415,7 @@ A WordPress plugin one. An upload path was missing both the authentication check
 
 ## Advisories without a CVE
 
-Five more that were published but never had a CVE assigned. Four are GitHub Security Advisories, one is a WPScan entry. Same process, same rules. The GitHub ones don't show up under `credit:0xBassia` either, because the global Advisory Database only indexes advisories that receive a CVE, so these stay on the repo that published them.
+Four more that were published but never had a CVE assigned. Three are GitHub Security Advisories, one is a WPScan entry. Same process, same rules. The GitHub ones don't show up under `credit:0xBassia` either, because the global Advisory Database only indexes advisories that receive a CVE, so these stay on the repo that published them.
 
 | Advisory | Where | Severity | Bug |
 |:---------|:------|:---------|:----|
@@ -389,7 +423,6 @@ Five more that were published but never had a CVE assigned. Four are GitHub Secu
 | [GHSA-mrf2-rxph-r28h](https://github.com/Kunena/Kunena-Forum/security/advisories/GHSA-mrf2-rxph-r28h) | Kunena Forum (<= 7.0.4) | High (8.2) | Unauthenticated attachment privacy modification |
 | [GHSA-wfph-gf24-pjqg](https://github.com/Kunena/Kunena-Forum/security/advisories/GHSA-wfph-gf24-pjqg) | Kunena Forum (<= 7.0.4) | Medium (4.3) | Missing CSRF check on the topic rating endpoint |
 | [GHSA-px35-hwj4-wqrh](https://github.com/Kunena/Kunena-Forum/security/advisories/GHSA-px35-hwj4-wqrh) | Kunena Forum (<= 7.0.4) | Low (3.5) | Arbitrary-user avatar overwrite |
-| [GHSA-354h-gmhv-mr9c](https://github.com/TryGhost/Ghost/security/advisories/GHSA-354h-gmhv-mr9c) | TryGhost/Ghost (< 6.27.0) | Low (2.7) | SSRF in the webhook trigger |
 
 ### The Kunena three came from one thread
 
@@ -403,12 +436,6 @@ Two more turned up in `TopicController`, and both were worse than the one I star
 - `setrate` had no token check either, and its authorization condition was `$user->exists() || $this->config->ratingEnabled`. With the common `ratingEnabled` default, that second branch means an anonymous request writes straight through.
 
 The lesson I took from it: when a maintainer tells you the class probably repeats elsewhere in the codebase, believe them and go look. The best of the three findings came from the audit, not from the original report.
-
-### Ghost
-
-Ghost's webhooks let a staff user register a URL that the server calls on certain events. The destination wasn't validated, so a staff user could point one at an internal address and use the Ghost server to probe things it shouldn't reach.
-
-Low impact, since you need staff access first and you don't get much back. But it's structurally the same bug as the zitadel one above: a feature whose entire job is *fetch a URL the user gave us*, shipped without a check on where that URL points. That pattern is everywhere once you start looking for it. Fixed in 6.27.0. CVSS 2.7.
 
 ## Two plugins, six bugs, one habit
 
@@ -436,6 +463,6 @@ patched. CVSS 5.3.
 
 ## A note on disclosure
 
-Everything here went through the project's private reporting channel first (GitHub Security Advisories, or WPScan for the WordPress ones) and stayed quiet until it was resolved. Usually that means a patch. Twice it meant the plugin was pulled from the WordPress.org directory instead, because nobody was maintaining it any more. Either way I waited for the advisory to go public before writing anything here, and I'm not publishing working exploits, just the root cause and enough detail to understand the class.
+Everything here went through the project's private reporting channel first (GitHub Security Advisories, or WPScan for the WordPress ones) and stayed quiet until it was resolved. Usually that means a patch. Four times it meant the plugin was pulled from the WordPress.org directory instead, because nobody was maintaining it any more. Either way I waited for the advisory to go public before writing anything here, and I'm not publishing working exploits, just the root cause and enough detail to understand the class.
 
 If you maintain a package and want another set of eyes on it, turn on private vulnerability reporting and send me a note at [0xbassia@gmail.com](mailto:0xbassia@gmail.com). Happy to help.
