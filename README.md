@@ -16,8 +16,8 @@ The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trust
 |:----|:------|:---------|:----|:---------|
 | CVE-2026-104971 | makeplane/plane (<= 1.3.1) | High (8.5) | Cross-workspace asset IDOR plus missing authorization on asset endpoints | [GHSA](https://github.com/makeplane/plane/security/advisories/GHSA-p57q-8hh8-7fc7) |
 | CVE-2026-105682 | TryGhost/Ghost (< 6.27.0) | Low (2.7) | SSRF in the webhook trigger | [GHSA](https://github.com/advisories/GHSA-354h-gmhv-mr9c) |
-| CVE-2026-55671 | zitadel/zitadel (Go) | Low | SSRF and denylist bypass in outgoing HTTP components | [GHSA](https://github.com/advisories/GHSA-29jh-8cfq-rr8x) |
-| CVE-2026-47378 | nocodb | Medium | Hidden columns leak through public shared views | [GHSA](https://github.com/advisories/GHSA-4w6r-5c2j-qf5f) |
+| CVE-2026-55671 | zitadel/zitadel (Go) | Low (2.3) | SSRF and denylist bypass in outgoing HTTP components | [GHSA](https://github.com/advisories/GHSA-29jh-8cfq-rr8x) |
+| CVE-2026-47378 | nocodb | Medium (6.9) | Hidden columns leak through public shared views | [GHSA](https://github.com/advisories/GHSA-4w6r-5c2j-qf5f) |
 | CVE-2026-46510 | form-data-objectizer | High (8.2) | Prototype pollution | [GHSA](https://github.com/advisories/GHSA-m2hg-wjq3-28wq) |
 | CVE-2026-46509 | @ranfdev/deepobj | High (8.2) | Prototype pollution | [GHSA](https://github.com/advisories/GHSA-x7q7-fchv-8h2j) |
 | CVE-2026-45325 | @tmlmobilidade/utils | High (8.2) | Prototype pollution | [GHSA](https://github.com/advisories/GHSA-cmxg-94mg-jq94) |
@@ -25,19 +25,19 @@ The highest is CVE-2026-14560 at 10.0: an unauthenticated file upload that trust
 | CVE-2026-44483 | @rvf/set-get | High (8.2) | Prototype pollution | [GHSA](https://github.com/advisories/GHSA-c567-44rc-m5hq) |
 | CVE-2026-14560 | Teddy Bear Customize Addon (<= 1.0.5) | Critical (10.0) | Unauthenticated arbitrary file upload to RCE | [WPScan](https://wpscan.com/vulnerability/aba51906-91dc-4e75-ad44-373fe128deee) |
 | CVE-2026-14559 | Teddy Bear Customize Addon (<= 1.0.5) | Critical (9.8) | Unauthenticated account takeover, password never verified | [WPScan](https://wpscan.com/vulnerability/90cbbed5-9662-4405-88b8-bd55854dccdf) |
-| CVE-2026-14565 | Advanced Customized Prompts (<= 1.0.1) | High (8.0) | Subscriber+ stored XSS via product popup configuration | [WPScan](https://wpscan.com/vulnerability/613e5421-9da5-408a-b35d-b0def567e8db) |
+| CVE-2026-14565 | Advanced Customized Prompts (<= 1.0.1) | Medium (5.4) | Subscriber+ stored XSS via product popup configuration | [WPScan](https://wpscan.com/vulnerability/613e5421-9da5-408a-b35d-b0def567e8db) |
 | CVE-2026-14562 | Teddy Bear Customize Addon (<= 1.0.5) | Medium (5.3) | Unauthenticated order and attachment data disclosure | [WPScan](https://wpscan.com/vulnerability/890f55f9-0bd0-4816-a666-a735b41ce5c7) |
-| CVE-2026-14563 | Advanced Customized Prompts (<= 1.0.1) | Unrated | Unauthenticated account takeover, password never verified | [WPScan](https://wpscan.com/vulnerability/7c7ad196-dff3-485f-9a50-8705bd796fb3) |
-| CVE-2026-14566 | Advanced Customized Prompts (<= 1.0.1) | Unrated | Subscriber+ WooCommerce order metadata tampering | [WPScan](https://wpscan.com/vulnerability/01094477-a9ad-41d9-9acd-f6ed37e6e605) |
+| CVE-2026-14563 | Advanced Customized Prompts (<= 1.0.1) | Critical (9.8) | Unauthenticated account takeover, password never verified | [WPScan](https://wpscan.com/vulnerability/7c7ad196-dff3-485f-9a50-8705bd796fb3) |
+| CVE-2026-14566 | Advanced Customized Prompts (<= 1.0.1) | Medium (4.3) | Subscriber+ WooCommerce order metadata tampering | [WPScan](https://wpscan.com/vulnerability/01094477-a9ad-41d9-9acd-f6ed37e6e605) |
 | CVE-2026-14561 | Authora, Easy Login with Mobile Number (< 1.7.7) | Critical (9.8) | Unauthenticated account takeover via OTP disclosure | [WPScan](https://wpscan.com/vulnerability/4025601f-ed33-4772-b716-a9979830e10d) |
 | CVE-2026-17533 | All-in-One WP Migration and Backup (< 7.108) | High (7.2) | Subsite admin to network-wide PHP execution | [WPScan](https://wpscan.com/vulnerability/13b57cdc-d954-4db6-94c2-53ad04ab0d34) |
 | CVE-2026-111948 | Profile Builder (< 4.0.1) | High (7.1) | Reflected XSS against administrators via unescaped page URL | [WPScan](https://wpscan.com/vulnerability/c47a205d-3413-4835-a852-05ea8609802a) |
 | CVE-2026-91024 | Booking Manager (< 2.1.21) | Medium (6.8) | Author+ SQLi via imported iCalendar feed UID | [WPScan](https://wpscan.com/vulnerability/a5472152-0b96-4fc6-af90-2f1b01811237) |
-| CVE-2026-91074 | BSK PDF Manager (<= 3.8.1) | Medium (6.8) | Contributor+ SQLi via tags_specific shortcode attribute | [WPScan](https://wpscan.com/vulnerability/e33c7673-2e31-4f0f-9e29-c65a6b4944a5) |
-| CVE-2026-9815 | MagicForm (<= 0.1.3) | High | Unauthenticated file upload to RCE | [WPScan](https://wpscan.com/vulnerability/043f449f-fc65-4218-83d2-7742e62f2af3) |
+| CVE-2026-91074 | BSK PDF Manager (< 3.8.2) | Medium (6.8) | Contributor+ SQLi via tags_specific shortcode attribute | [WPScan](https://wpscan.com/vulnerability/e33c7673-2e31-4f0f-9e29-c65a6b4944a5) |
+| CVE-2026-9815 | MagicForm (<= 0.1.3) | Unrated | Unauthenticated file upload to RCE | [WPScan](https://wpscan.com/vulnerability/043f449f-fc65-4218-83d2-7742e62f2af3) |
 | CVE-2026-12516 | Fediverse Embeds (< 1.5.8) | High (7.5) | Unauthenticated SSRF via media proxy | [WPScan](https://wpscan.com/vulnerability/2ac80164-03b7-4966-b022-833b4194de80) |
 | CVE-2026-12517 | Fediverse Embeds (< 1.5.8) | Medium (5.3) | Unauthenticated SSRF via site-info endpoint | [WPScan](https://wpscan.com/vulnerability/460a996f-e27d-47e8-9d68-9e6be93100c0) |
-| CVE-2026-9067 | Schema & Structured Data for WP & AMP (< 1.60) | High | Unauthenticated media upload | [WPScan](https://wpscan.com/vulnerability/7fac98eb-f82c-4705-a956-aba650945826) |
+| CVE-2026-9067 | Schema & Structured Data for WP & AMP (< 1.60) | Unrated | Unauthenticated media upload | [WPScan](https://wpscan.com/vulnerability/7fac98eb-f82c-4705-a956-aba650945826) |
 
 ## Why so many of these are prototype pollution
 
@@ -136,7 +136,7 @@ Rated 5.3 because it's read-only, though for the people whose files are sitting 
 
 The same bug as CVE-2026-14559, in a different plugin, found the same week. An unauthenticated action issued a session for a supplied email address without verifying the password. Administrators included, and unregistered addresses got an account created for them.
 
-WPScan published this one without a CVSS score. By the metrics it looks identical to the 9.8 above, but I'm not going to put a number on it that the advisory doesn't carry, so it sits here unrated.
+WPScan first published this one without a CVSS score, so for a while it sat here unrated. It has since been scored 9.8, the same as the Teddy Bear one, which is what the metrics pointed to all along.
 
 Plugin removed from the directory, proof of concept withheld.
 
@@ -153,7 +153,7 @@ Saving the popup configuration attached to a product went through with no capabi
 
 So the lowest-privileged account the platform has, a subscriber, could write JavaScript into a product that anyone later viewing it would run. On a WooCommerce store the people most likely to open that product in the admin are the ones with the permissions worth stealing.
 
-Four separate controls would each have stopped it independently: capability, ownership, nonce, output escaping. None of them were there. CVSS 8.0.
+Four separate controls would each have stopped it independently: capability, ownership, nonce, output escaping. None of them were there. CVSS 5.4.
 
 [WPScan](https://wpscan.com/vulnerability/613e5421-9da5-408a-b35d-b0def567e8db)
 
@@ -166,7 +166,7 @@ Four separate controls would each have stopped it independently: capability, own
 
 Same missing trio as the XSS above, pointed at a different target. Updating the custom metadata on a WooCommerce order item took an order ID from the request and did no capability, ownership or nonce check on it, so any logged-in user could edit the metadata on orders belonging to other people.
 
-Classic IDOR, CWE-639. Published without a CVSS score, so it's unrated here too.
+Classic IDOR, CWE-639. CVSS 4.3.
 
 [WPScan](https://wpscan.com/vulnerability/01094477-a9ad-41d9-9acd-f6ed37e6e605)
 
@@ -320,14 +320,14 @@ The interesting part here is the reach. The set/get helper itself was vulnerable
 
 <br>
 
-Not prototype pollution this time. Columns a creator had hidden from a public shared view were still being returned by the API behind that view. The UI hid them, the endpoint didn't, so anyone with the share link could read data that was meant to stay hidden. Medium.
+Not prototype pollution this time. Columns a creator had hidden from a public shared view were still being returned by the API behind that view. The UI hid them, the endpoint didn't, so anyone with the share link could read data that was meant to stay hidden. CVSS 6.9.
 
 [Advisory](https://github.com/advisories/GHSA-4w6r-5c2j-qf5f)
 
 </details>
 
 <details>
-<summary><b>CVE-2026-91074</b>: BSK PDF Manager, <= 3.8.1 (Contributor+ SQL injection)</summary>
+<summary><b>CVE-2026-91074</b>: BSK PDF Manager, < 3.8.2 (Contributor+ SQL injection)</summary>
 
 <br>
 
@@ -345,8 +345,8 @@ The gap between what the role is meant to allow and what it actually allowed is
 the whole finding. Someone invited to submit a guest article ends up with the
 hashes for every account on the site.
 
-No fix was released. The plugin was closed and removed from the WordPress.org
-directory instead. CVSS 6.8, which in my view reads low for the data involved.
+The plugin was closed on WordPress.org for a while, then came back with a fix in
+3.8.2. CVSS 6.8, which in my view reads low for the data involved.
 
 [WPScan](https://wpscan.com/vulnerability/e33c7673-2e31-4f0f-9e29-c65a6b4944a5)
 
@@ -374,7 +374,7 @@ Author is not a high bar on a site that takes guest contributors. Fixed in 2.1.2
 
 <br>
 
-MagicForm exposes an unauthenticated AJAX upload action, and when a form leaves a field's extension allowlist empty the plugin stops validating the file type at all. So you can upload a PHP file and run code on the server, no login required. Reported through WPScan and credited to me. High.
+MagicForm exposes an unauthenticated AJAX upload action, and when a form leaves a field's extension allowlist empty the plugin stops validating the file type at all. So you can upload a PHP file and run code on the server, no login required. Reported through WPScan and credited to me. WPScan hasn't published a CVSS score for it, so it's listed as unrated.
 
 [WPScan](https://wpscan.com/vulnerability/043f449f-fc65-4218-83d2-7742e62f2af3)
 
@@ -407,7 +407,7 @@ Same plugin, second sink. The site-info endpoint fetches a remote page server-si
 
 <br>
 
-A WordPress plugin one. An upload path was missing both the authentication check and proper file-type validation, which let an unauthenticated visitor drop arbitrary media onto the server. Reported through WPScan / Automattic rather than GitHub, which is why it doesn't show up under my GitHub advisory credits. High.
+A WordPress plugin one. An upload path was missing both the authentication check and proper file-type validation, which let an unauthenticated visitor drop arbitrary media onto the server. Reported through WPScan / Automattic rather than GitHub, which is why it doesn't show up under my GitHub advisory credits. No CVSS score on the WPScan entry, so it's listed as unrated.
 
 [WPScan](https://wpscan.com/vulnerability/7fac98eb-f82c-4705-a956-aba650945826)
 
@@ -443,7 +443,7 @@ Six of the CVEs above came out of two WooCommerce add-ons I looked at in the sam
 
 Both had authentication paths that issued a session without ever checking a password. Both had AJAX actions that changed or returned other people's data with no capability check, no ownership check and no nonce. It reads like the same missing mental step in two different codebases: the author thought about what the feature should do for a legitimate user, and never about who else could call it.
 
-Neither plugin got patched. Both were pulled from the WordPress.org directory instead, which is what usually happens when the author has moved on. BSK PDF Manager went the same way later. It closes the hole for anyone installing fresh, and does nothing at all for sites that already have the plugin sitting there.
+Neither plugin got patched. Both were pulled from the WordPress.org directory instead, which is what usually happens when the author has moved on. It closes the hole for anyone installing fresh, and does nothing at all for sites that already have the plugin sitting there.
 
 ### Advanced Posts Listing
 
@@ -463,6 +463,6 @@ patched. CVSS 5.3.
 
 ## A note on disclosure
 
-Everything here went through the project's private reporting channel first (GitHub Security Advisories, or WPScan for the WordPress ones) and stayed quiet until it was resolved. Usually that means a patch. Four times it meant the plugin was pulled from the WordPress.org directory instead, because nobody was maintaining it any more. Either way I waited for the advisory to go public before writing anything here, and I'm not publishing working exploits, just the root cause and enough detail to understand the class.
+Everything here went through the project's private reporting channel first (GitHub Security Advisories, or WPScan for the WordPress ones) and stayed quiet until it was resolved. Usually that means a patch. Three times it meant the plugin was pulled from the WordPress.org directory instead, because nobody was maintaining it any more. Either way I waited for the advisory to go public before writing anything here, and I'm not publishing working exploits, just the root cause and enough detail to understand the class.
 
 If you maintain a package and want another set of eyes on it, turn on private vulnerability reporting and send me a note at [0xbassia@gmail.com](mailto:0xbassia@gmail.com). Happy to help.
